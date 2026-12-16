@@ -166,6 +166,18 @@
     <footer>Made in Côte d'Ivoire. Built for the World. • GarbaCoin ($GARBA)</footer>
   </div>
 
-  <script>
+   <script>
     function toggleLang() {
-      const body = document.body;
+      var b = document.body;
+      var btn = document.getElementById('langBtn');
+      if (b.className === 'lang-en') {
+        b.className = '';
+        btn.innerHTML = '🇬🇧 English';
+      } else {
+        b.className = 'lang-en';
+        btn.innerHTML = '🇫🇷 Français';
+      }
+    }
+  </script>
+</body>
+</html>
