@@ -83,12 +83,18 @@ footer{text-align:center;padding:10px 16px 40px;color:var(--mute);font-size:.88r
     <p class="sub">$GARBA, le memecoin du garba</p>
     <p class="motto">« Le goût de l’Afrique. La force de la communauté. »<br>The taste of Africa. The power of community.</p>
     <p class="intro">GarbaCoin est un memecoin inspiré du garba, plat emblématique d’Abidjan. Né en Côte d’Ivoire, il réunit l’humour, la culture populaire africaine et la communauté Web3 sur la blockchain Solana.</p>
+<div style="background: #090d16; border: 1px dashed #fbbf24; padding: 18px; border-radius: 14px; max-width: 600px; margin: 20px auto; text-align: center;">
+  <div style="font-size: 0.85rem; text-transform: uppercase; color: #fbbf24; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px;">
+    Adresse Officielle du Contrat (CA) — Solana Mainnet
+  </div>
+  <div id="garbaCa" style="font-family: monospace; font-size: 0.95rem; color: #14f195; background: #111827; padding: 12px 14px; border-radius: 8px; word-break: break-all; margin-bottom: 12px; border: 1px solid #1e293b;">
+    COLLEZ_VOTRE_ADRESSE_PUMP_ICI
+  </div>
+  <button type="button" onclick="var t=document.getElementById('garbaCa').innerText.trim(); navigator.clipboard.writeText(t); var b=this; b.innerText='✅ Contrat copié !'; setTimeout(function(){b.innerText='📋 Copier l\'adresse (CA)';}, 2500);" style="background: #fbbf24; color: #090d16; border: none; padding: 11px 22px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem;">
+    📋 Copier l'adresse (CA)
+  </button>
+</div>
 
-    <div class="ca">
-      <h2>Adresse officielle du contrat (CA)</h2>
-      <!-- À REMPLACER par l'adresse réelle après le déploiement sur Pump.fun -->
-      <code id="ca">En cours de préparation : publiée ici dès le déploiement sur Pump.fun.</code>
-      <p>Une seule adresse est la bonne : celle de cette page. Toute autre adresse, même envoyée par un « admin », est un faux.</p>
     </div>
 
    <div class="btns">
