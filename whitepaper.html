@@ -4,11 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Litepaper v2.0 — GarbaCoin ($GARBA)</title>
-        <div class="lang-switch">
-          <button id="btn-fr" class="active" onclick="setLang('fr')">🇫🇷 FR</button>
-          <button id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
-     </div>
-
     <style>
         .lang-switch{position:fixed;top:16px;right:16px;z-index:999;display:flex;gap:6px;background:#090d16;padding:5px;border-radius:10px;border:1px solid #fbbf24}
         .lang-switch button{background:transparent;color:#fff;border:none;padding:5px 10px;border-radius:7px;font-weight:700;cursor:pointer}
@@ -56,6 +51,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding-right: 115px;
         }
 
         .logo-group {
@@ -295,10 +291,12 @@
         @media (max-width: 600px) {
             h1 { font-size: 1.85rem; }
             section { padding: 1.4rem; }
+            .nav-container { padding-right: 0; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
         }
     </style>
 </head>
 <body>
+
 <div class="lang-switch">
   <button id="btn-fr" class="active" onclick="setLang('fr')">🇫🇷 FR</button>
   <button id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
@@ -310,149 +308,36 @@
                 <img src="logo.png" alt="Logo Garba-Man">
                 <span class="logo-text">GarbaCoin <span>($GARBA)</span></span>
             </a>
-            <a href="index.html" class="btn-back">← Retour au site</a>
+            <a href="index.html" class="btn-back">
+                <span class="lang-fr">← Retour au site</span>
+                <span class="lang-en">← Back to site</span>
+            </a>
         </div>
     </header>
 
     <main>
         <div class="hero-wp">
             <img src="logo.png" alt="Garba-Man, mascotte officielle de GarbaCoin">
-            <div><span class="badge">Litepaper Officiel v2.0 • Solana Mainnet</span></div>
+            <div>
+                <span class="badge">
+                    <span class="lang-fr">Litepaper Officiel v2.0 • Solana Mainnet</span>
+                    <span class="lang-en">Official Litepaper v2.0 • Solana Mainnet</span>
+                </span>
+            </div>
             <h1>GarbaCoin ($GARBA)</h1>
-            <p class="slogan">« Le goût de l'Afrique. La force de la communauté. »</p>
-            <p class="subtitle">Made in Côte d'Ivoire. Built for the World. • Décembre 2026</p>
+            <p class="slogan">
+                <span class="lang-fr">« Le goût de l'Afrique. La force de la communauté. »</span>
+                <span class="lang-en">“The Taste of Africa. The Power of Community.”</span>
+            </p>
+            <p class="subtitle">
+                <span class="lang-fr">Made in Côte d'Ivoire. Built for the World. • Décembre 2026</span>
+                <span class="lang-en">Made in Côte d'Ivoire. Built for the World. • December 2026</span>
+            </p>
         </div>
 
         <section>
-            <h2>1. L'Esprit GarbaCoin (Le Lore)</h2>
+            <h2>
+                <span class="lang-fr">1. L'Esprit GarbaCoin (Le Lore)</span>
+                <span class="lang-en">1. The GarbaCoin Spirit (The Lore)</span>
+            </h2>
             <p>
-                <strong>GarbaCoin ($GARBA)</strong> est un memecoin né en Côte d'Ivoire, inspiré du <em>garba</em> — le plat populaire emblématique d'Abidjan composé d'attiéké, de thon frit, de tomate, d'oignon et de piment.
-            </p>
-            <p>
-                Porté par notre mascotte <strong>Garba-Man</strong>, le projet réunit l'humour, la convivialité et la culture populaire africaine avec l'énergie de la communauté Web3 sur <strong>Solana</strong>. Contrairement aux projets qui vendent des promesses irréalisables, $GARBA assume sa nature de jeton culturel et communautaire : pas d'utilité financière artificielle, uniquement la force du collectif et la viralité.
-            </p>
-        </section>
-
-        <section>
-            <h2>2. Tokenomics et Transparence</h2>
-            <p>
-                <strong>GarbaCoin ($GARBA)</strong> suit un modèle de lancement équitable (<em>Fair Launch</em>) sur <strong>Pump.fun</strong>, garantissant des règles simples, publiques et vérifiables par tous dès la création du contrat.
-            </p>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Paramètre</th>
-                            <th>Spécification</th>
-                        </tr>
-                    </thead>
-                                       <tbody>
-                        <tr>
-                            <td>Nom & Symbole</td>
-                            <td>GarbaCoin (<strong>$GARBA</strong>)</td>
-                        </tr>
-                        <tr>
-                            <td>Blockchain</td>
-                            <td>Solana (Standard SPL)</td>
-                        </tr>
-                        <tr>
-                            <td>Offre Totale (Supply)</td>
-                            <td><strong>1 000 000 000 $GARBA</strong> (Fixe)</td>
-                        </tr>
-                        <tr>
-                            <td>Mécanisme de lancement</td>
-                            <td>Pump.fun (Courbe de liquidité)</td>
-                        </tr>
-                        <tr>
-                            <td>Prévente privée</td>
-                            <td><strong>Aucune</strong></td>
-                        </tr>
-                        <tr>
-                            <td>Taxe sur le token</td>
-                            <td><strong>0 %</strong> (Achat / Vente)</td>
-                        </tr>
-                        <tr>
-                            <td>Achat initial du créateur</td>
-                            <td><strong>3 % de l'offre</strong> (Transparent au lancement)</td>
-                        </tr>
-                        <tr>
-                            <td>Migration de liquidité</td>
-                            <td>Automatique vers <strong>PumpSwap</strong> (LP brûlée)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="note-box">
-                Note sur les frais : la plateforme prélève des frais de transaction standards sur chaque échange, dont une fraction revient au créateur. Le contrat $GARBA n'applique aucune taxe supplémentaire.
-            </div>
-        </section>
-
-        <section>
-            <h2>3. Garanties Techniques On-Chain</h2>
-            <p>
-                Le déploiement standardisé garantit la protection des participants dès la première transaction :
-            </p>
-            <ul>
-                <li><strong>Création bloquée (Mint révoqué) :</strong> Le plafond de 1 milliard d'unités est définitif et ne peut être augmenté.</li>
-                <li><strong>Portefeuilles libres (Freeze révoqué) :</strong> Personne ne peut restreindre les transferts ou bloquer les fonds d'un détenteur.</li>
-                <li><strong>Liquidité sécurisée :</strong> Une fois le seuil atteint, les fonds migrent automatiquement et les jetons LP sont détruits.</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>4. Feuille de Route Communautaire</h2>
-            <p>
-                Ces étapes représentent nos objectifs de développement collectif et non des engagements financiers.
-            </p>
-            
-            <div class="roadmap-phase">
-                <h3>Étape 1 : Préparation de l'Attiéké</h3>
-                <ul>
-                    <li>Déploiement de l'univers graphique autour de notre mascotte cuisinière.</li>
-                    <li>Mise en ligne de la documentation officielle et des canaux d'échange.</li>
-                    <li>Vérification et sécurisation des comptes communautaires.</li>
-                </ul>
-            </div>
-
-            <div class="roadmap-phase">
-                <h3>Étape 2 : Friture du Thon</h3>
-                <ul>
-                    <li>Mise sur le marché sur Solana et partage public de l'adresse officielle.</li>
-                    <li>Animation bilingue quotidienne et concours de création visuelle.</li>
-                    <li>Passage automatique vers la plateforme d'échange décentralisée à la fin de la courbe.</li>
-                </ul>
-            </div>
-
-            <div class="roadmap-phase">
-                <h3>Étape 3 : Supplément Piment</h3>
-                <ul>
-                    <li>Rayonnement auprès des communautés crypto internationales.</li>
-                    <li>Création de packs d'autocollants et d'animations numériques.</li>
-                    <li>Initiatives communautaires choisies par vote des détenteurs.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2>5. Canaux Officiels</h2>
-            <p>
-                Pour éviter toute tentative d'arnaque, fiez-vous uniquement à l'adresse affichée sur notre portail principal et relayée sur nos espaces certifiés :
-            </p>
-            <div class="links-grid">
-                <a href="https://t.me" target="_blank" rel="noopener" class="social-pill">Telegram : @GARBACOINCHAT</a>
-                <a href="https://x.com" target="_blank" rel="noopener" class="social-pill">X (Twitter) : @GarbaCoinSOL</a>
-            </div>
-        </section>
-
-        <section class="disclaimer">
-            <h2>6. Avertissement Légal</h2>
-            <p>
-                Ce jeton est un actif numérique purement culturel et humoristique. Il ne constitue ni un titre financier, ni une promesse de rendement. La valeur d'un memecoin est extrêmement volatile et peut chuter à zéro : n'engagez que des fonds que vous acceptez de perdre intégralement et effectuez toujours vos propres vérifications.
-            </p>
-        </section>
-    </main>
-
-    <footer>
-        © 2026 Le Garbadrome — Projet communautaire Solana.
-    </footer>
-
