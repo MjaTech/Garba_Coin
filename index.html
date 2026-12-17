@@ -9,10 +9,6 @@
 <meta property="og:description" content="Le goût de l’Afrique, la force de la communauté. Un memecoin né à Abidjan.">
 <meta property="og:image" content="https://mjatech.github.io/Garba_Coin/logo.png">
 <meta name="theme-color" content="#0f1a14">
-  <div class="lang-switch">
-  <button id="btn-fr" class="active" onclick="setLang('fr')">🇫🇷 FR</button>
-  <button id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
-</div>
 
 <style>
 .lang-switch{position:fixed;top:16px;right:16px;z-index:999;display:flex;gap:6px;background:#090d16;padding:5px;border-radius:10px;border:1px solid #fbbf24}
@@ -251,5 +247,16 @@ footer{text-align:center;padding:10px 16px 40px;color:var(--mute);font-size:.88r
 
   <footer>Made in Côte d’Ivoire. Built for the World. · GarbaCoin ($GARBA) · Décembre 2026</footer>
 </div>
+<script>
+function setLang(l){
+  document.body.classList.toggle('en', l==='en');
+  document.getElementById('btn-fr').classList.toggle('active', l==='fr');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  localStorage.setItem('garba_lang', l);
+}
+if(localStorage.getItem('garba_lang')==='en') setLang('en');
+</script>
+
+
 </body>
 </html>
