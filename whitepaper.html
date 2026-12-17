@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Litepaper v2.0 — GarbaCoin ($GARBA)</title>
     <style>
+        .lang-switch{position:fixed;top:16px;right:16px;z-index:999;display:flex;gap:6px;background:#090d16;padding:5px;border-radius:10px;border:1px solid #fbbf24}
+        .lang-switch button{background:transparent;color:#fff;border:none;padding:5px 10px;border-radius:7px;font-weight:700;cursor:pointer}
+        .lang-switch button.active{background:#fbbf24;color:#090d16}
+        body.en .lang-fr{display:none}
+        body:not(.en) .lang-en{display:none}
+
         :root {
             --bg-dark: #0b0e14;
             --card-bg: #151a24;
