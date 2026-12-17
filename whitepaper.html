@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Litepaper v2.0 — GarbaCoin ($GARBA)</title>
+    <style>
+        :root {
+            --bg-dark: #0b0e14;
+            --card-bg: #151a24;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-gold: #f59e0b;
+            --accent-solana: #14f195;
+            --border-color: #262f40;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        /* Barre de navigation */
+        header {
+            background-color: rgba(11, 14, 20, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-group img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .logo-text span {
+            color: var(--accent-solana);
+        }
+
+        .btn-back {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* Contenu principal */
+        main {
+            max-width: 880px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .hero-wp {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-wp img {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-gold);
+            margin-bottom: 1rem;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(20, 241, 149, 0.1);
+            color: var(--accent-solana);
+            border: 1px solid rgba(20, 241, 149, 0.3);
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+        }
+
+        h1 {
+            font-size: 2.35rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #ffffff, var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slogan {
+            color: var(--accent-solana);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Sections */
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+        }
+
+        h2 {
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #d1d5db;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Tableau Tokenomics */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        td strong {
+            color: var(--accent-solana);
+        }
+
+        .note-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--accent-solana);
+            padding: 0.85rem 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        /* Listes Sécurité & Roadmap */
+        ul {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            padding: 0.5rem 0 0.5rem 1.6rem;
+            position: relative;
+            color: #d1d5db;
+        }
+
+        li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-solana);
+            font-weight: bold;
+        }
+
+        .roadmap-phase {
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .roadmap-phase:last-child {
+            margin-bottom: 0;
+        }
+
+        .roadmap-phase h3 {
+            color: #ffffff;
+            font-size: 1.12rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Liens officiels */
+        .links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-pill {
+            background: rgba(20, 241, 149, 0.08);
+            border: 1px solid rgba(20, 241, 149, 0.25);
+            color: var(--accent-solana);
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s ease;
+        }
+
+        .social-pill:hover {
+            background: rgba(20, 241, 149, 0.18);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background-color: rgba(245, 158, 11, 0.06);
+            border-color: rgba(245, 158, 11, 0.35);
+            font-size: 0.92rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.85rem; }
+            section { padding: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-group">
+                <img src="logo.png" alt="Logo Garba-Man">
+                <span class="logo-text">GarbaCoin <span>($GARBA)</span></span>
+            </a>
+            <a href="index.html" class="btn-back">← Retour au site</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero-wp">
+            <img src="logo.png" alt="Garba-Man, mascotte officielle de GarbaCoin">
+            <div><span class="badge">Litepaper Officiel v2.0 • Solana Mainnet</span></div>
+            <h1>GarbaCoin ($GARBA)</h1>
+            <p class="slogan">« Le goût de l'Afrique. La force de la communauté. »</p>
+            <p class="subtitle">Made in Côte d'Ivoire. Built for the World. • Décembre 2026</p>
+        </div>
+
+        <section>
+            <h2>1. L'Esprit GarbaCoin (Le Lore)</h2>
+            <p>
+                <strong>GarbaCoin ($GARBA)</strong> est un memecoin né en Côte d'Ivoire, inspiré du <em>garba</em> — le plat populaire emblématique d'Abidjan composé d'attiéké, de thon frit, de tomate, d'oignon et de piment.
+            </p>
+            <p>
+                Porté par notre mascotte <strong>Garba-Man</strong>, le projet réunit l'humour, la convivialité et la culture populaire africaine avec l'énergie de la communauté Web3 sur <strong>Solana</strong>. Contrairement aux projets qui vendent des promesses irréalisables, $GARBA assume sa nature de jeton culturel et communautaire : pas d'utilité financière artificielle, uniquement la force du collectif et la viralité.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. Tokenomics et Transparence</h2>
+            <p>
+                <strong>GarbaCoin ($GARBA)</strong> suit un modèle de lancement équitable (<em>Fair Launch</em>) sur <strong>Pump.fun</strong>, garantissant des règles simples, publiques et vérifiables par tous dès la création du contrat.
+            </p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Paramètre</th>
+                            <th>Spécification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nom & Symbole</td>
+                            <td>GarbaCoin (<strong>$GARBA</strong>)</td>
+                        </tr>
+                        <tr>
+                            <td>Blockchain</td>
