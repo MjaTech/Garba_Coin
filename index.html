@@ -1,183 +1,177 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GarbaCoin ($GARBA) — Solana Memecoin</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f1f5f9; line-height: 1.6; }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
-    
-    /* Barre langue */
-    .topbar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
-    .lang-btn { background: #1e293b; color: #fbbf24; border: 1px solid #fbbf24; padding: 8px 16px; border-radius: 99px; font-weight: 700; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
-    .lang-btn:hover { background: #fbbf24; color: #090d16; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GarbaCoin ($GARBA) — Le memecoin du garba sur Solana</title>
+<meta name="description" content="GarbaCoin ($GARBA) est le memecoin du garba, plat emblématique d’Abidjan. Né en Côte d’Ivoire, lancé sur Solana via Pump.fun. Aucun rendement garanti.">
+<meta property="og:title" content="GarbaCoin ($GARBA) — Le memecoin du garba sur Solana">
+<meta property="og:description" content="Le goût de l’Afrique, la force de la communauté. Un memecoin né à Abidjan.">
+<meta property="og:image" content="https://mjatech.github.io/mon-projet-1/logo.png">
+<meta name="theme-color" content="#0f1a14">
+<style>
+:root{--bg:#0f1a14;--card:#16251c;--line:#27402f;--ink:#fff6e5;--mute:#b9c7b8;--orange:#f77f00;--gold:#fbbf24;--green:#009e60;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.flag{display:flex;height:8px}.flag i{flex:1}.flag i:nth-child(1){background:var(--orange)}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:var(--green)}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 20px}
 
-    /* Hero */
-    .hero { text-align: center; background: #111827; padding: 40px 20px; border-radius: 24px; border: 1px solid #1f2937; }
-    .tag { display: inline-block; background: #14f19520; color: #14f195; border: 1px solid #14f195; padding: 5px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; margin-bottom: 18px; }
-    .avatar { width: 165px; height: 165px; border-radius: 24px; border: 3px solid #fbbf24; object-fit: cover; margin-bottom: 16px; box-shadow: 0 0 25px rgba(251, 191, 36, 0.25); }
-    h1 { font-size: 2.6rem; color: #fbbf24; }
-    .slogan { font-size: 1.15rem; font-weight: 700; margin: 8px 0; color: #ffffff; }
-    .sub { color: #94a3b8; max-width: 600px; margin: 0 auto 24px; }
+/* Hero */
+.hero{text-align:center;padding:36px 24px 40px;background:var(--card);border:1px solid var(--line);border-radius:28px}
+.tag{display:inline-block;padding:6px 16px;border-radius:99px;background:rgba(247,127,0,.14);border:1px solid var(--orange);color:var(--gold);font-weight:700;font-size:.9rem;margin-bottom:22px}
+.mascot{width:190px;height:190px;object-fit:cover;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 0 8px rgba(251,191,36,.12);margin-bottom:20px}
+h1{font-size:clamp(2.3rem,8vw,3.6rem);line-height:1.05;color:var(--gold);font-weight:900;letter-spacing:-.5px}
+.sub{font-size:1.3rem;font-weight:800;margin:6px 0 4px}
+.motto{color:var(--mute);font-style:italic;margin-bottom:18px}
+.intro{max-width:600px;margin:0 auto 26px;font-size:1.05rem}
+.ca{max-width:580px;margin:0 auto 26px;padding:16px;border:1px dashed var(--gold);border-radius:14px;background:rgba(0,0,0,.25);text-align:left}
+.ca h2{font-size:.95rem;color:var(--gold);margin-bottom:6px}
+.ca code{display:block;font-family:ui-monospace,monospace;font-size:.95rem;word-break:break-all}
+.ca p{margin-top:8px;font-size:.85rem;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{padding:13px 22px;border-radius:12px;font-weight:800;text-decoration:none;font-size:.95rem;border:2px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--orange);color:#1a0f00}
+.btn.alt{background:#fff;color:#0f1a14}
+.btn.ghost{border-color:var(--gold);color:var(--gold)}
 
-    /* Contrat */
-    .ca { background: #090d16; border: 1px dashed #fbbf24; padding: 14px; border-radius: 12px; max-width: 560px; margin: 0 auto 24px; font-size: 0.9rem; }
-    .ca strong { color: #fbbf24; }
+/* Sections */
+.sec{margin-top:28px;padding:30px 26px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+.sec h2{font-size:1.5rem;color:var(--gold);margin-bottom:14px}
+.sec p{max-width:66ch;margin-bottom:10px}
+.note{color:var(--mute);font-size:.92rem}
 
-    /* Boutons */
-    .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .btn { padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: 0.2s; }
-    .btn:hover { opacity: 0.9; transform: translateY(-2px); }
-    .tg { background: #38bdf8; color: #090d16; }
-    .x { background: #f8fafc; color: #090d16; }
-    .pdf { background: #1e293b; color: #fbbf24; border: 1px solid #fbbf24; }
+/* Meme gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.gallery figure{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.gallery img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.gallery figcaption{position:absolute;inset:auto 0 0 0;padding:34px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:800;font-size:1rem;line-height:1.3;text-shadow:0 1px 3px #000}
 
-    /* Blocs */
-    .box { background: #111827; padding: 28px 22px; border-radius: 20px; border: 1px solid #1f2937; margin-top: 26px; }
-    h2 { color: #fbbf24; margin-bottom: 14px; font-size: 1.45rem; }
+/* Tokenomics */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fact{padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.fact span{display:block;font-size:.88rem;color:var(--mute)}
+.fact strong{display:block;margin-top:4px;font-size:1.1rem;color:var(--gold)}
 
-    /* Galerie Mèmes */
-    .memes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
-    .meme-card { background: #090d16; border-radius: 14px; padding: 12px; border: 1px solid #1e293b; text-align: center; }
-    .meme-card img { width: 100%; height: 185px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
-    .meme-card p { font-size: 0.9rem; color: #cbd5e1; }
+/* Roadmap */
+.phase{padding:18px 20px;margin-bottom:14px;background:var(--bg);border-left:5px solid var(--green);border-radius:0 14px 14px 0}
+.phase:nth-of-type(2){border-left-color:var(--gold)}
+.phase:nth-of-type(3){border-left-color:var(--orange)}
+.phase h3{font-size:1.1rem;margin-bottom:8px}
+.phase ul{padding-left:20px;color:var(--mute)}
+.phase li{margin-bottom:4px}
 
-    /* Stats & Roadmap */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-    .stat { background: #090d16; padding: 16px; border-radius: 12px; text-align: center; border: 1px solid #1e293b; }
-    .stat strong { display: block; color: #14f195; font-size: 1.1rem; margin-top: 4px; }
-    .step { background: #090d16; border-left: 4px solid #14f195; padding: 14px 16px; margin-bottom: 12px; border-radius: 0 10px 10px 0; }
-
-    /* Disclaimer */
-    .warn { background: #ef444415; border: 1px solid #ef444450; color: #fca5a5; padding: 16px; border-radius: 12px; margin-top: 26px; font-size: 0.85rem; }
-    footer { text-align: center; color: #64748b; font-size: 0.85rem; margin-top: 24px; }
-
-    /* Gestion langue */
-    .en { display: none; }
-    body.lang-en .fr { display: none; }
-    body.lang-en .en { display: inline; }
-    body.lang-en div.en, body.lang-en p.en { display: block; }
-  </style>
+/* Join + footer */
+.join{text-align:center}
+.join p{margin-left:auto;margin-right:auto}
+.warn{margin:34px 0 18px;padding:16px;border-radius:14px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);color:#fecaca;font-size:.92rem}
+footer{text-align:center;padding:10px 16px 40px;color:var(--mute);font-size:.88rem}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <button class="lang-btn" onclick="toggleLang()" id="langBtn">🇬🇧 English</button>
+<div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="tag">Memecoin sur Solana · Lancement équitable sur Pump.fun</div>
+    <div><img class="mascot" src="logo.png" alt="Garba-Man, la mascotte de GarbaCoin : un poisson chef cuisinier avec des lunettes de soleil"></div>
+    <h1>GarbaCoin</h1>
+    <p class="sub">$GARBA, le memecoin du garba</p>
+    <p class="motto">« Le goût de l’Afrique. La force de la communauté. »<br>The taste of Africa. The power of community.</p>
+    <p class="intro">GarbaCoin est un memecoin inspiré du garba, plat emblématique d’Abidjan. Né en Côte d’Ivoire, il réunit l’humour, la culture populaire africaine et la communauté Web3 sur la blockchain Solana.</p>
+
+    <div class="ca">
+      <h2>Adresse officielle du contrat (CA)</h2>
+      <!-- À REMPLACER par l'adresse réelle après le déploiement sur Pump.fun -->
+      <code id="ca">En cours de préparation : publiée ici dès le déploiement sur Pump.fun.</code>
+      <p>Une seule adresse est la bonne : celle de cette page. Toute autre adresse, même envoyée par un « admin », est un faux.</p>
     </div>
 
-    <div class="hero">
-      <div class="tag">
-        <span class="fr">MEMECOIN SUR SOLANA • FAIR LAUNCH PUMP.FUN</span>
-        <span class="en">SOLANA MEMECOIN • PUMP.FUN FAIR LAUNCH</span>
-      </div><br>
-      <img src="logo.png" alt="Mascotte Garba-Man" class="avatar">
-      <h1>GarbaCoin ($GARBA)</h1>
-      
-      <div class="slogan">
-        <span class="fr">Le goût de l'Afrique. La force de la communauté.</span>
-        <span class="en">The taste of Africa. The power of community.</span>
-      </div>
-      
-      <p class="sub fr">Le memecoin né en Côte d'Ivoire qui célèbre l'attiéké, le thon frit et le piment sur la blockchain Solana.</p>
-      <p class="sub en">The memecoin born in Côte d'Ivoire celebrating attiéké, fried tuna, and spicy chili on the Solana blockchain.</p>
+    <div class="btns">
+      <a class="btn main" href="https://t.me/GARBACOINCHAT" target="_blank" rel="noopener">Rejoindre le Garbadrome</a>
+      <!-- À REMPLACER par le lien réel du compte X -->
+      <a class="btn alt" href="https://x.com" target="_blank" rel="noopener">Suivre sur X</a>
+      <a class="btn ghost" href="Whitepaper_GarbaCoin_GARBA_v2.pdf" target="_blank" rel="noopener">Litepaper v2.0 (PDF)</a>
+      <a class="btn ghost" href="Charte_Fondatrice_GarbaCoin_v1.pdf" target="_blank" rel="noopener">Charte fondatrice (PDF)</a>
+    </div>
+  </header>
 
-      <div class="ca">
-        <strong><span class="fr">Adresse Officielle du Contrat (CA) :</span><span class="en">Official Contract Address (CA) :</span></strong><br>
-        <span class="fr">En préparation — Publiée ici uniquement lors du lancement sur Pump.fun.</span>
-        <span class="en">In preparation — Published here exclusively upon Pump.fun launch.</span>
-      </div>
+  <section class="sec" id="quoi">
+    <h2>C’est quoi GarbaCoin ?</h2>
+    <p>Un memecoin est une cryptomonnaie née d’une blague ou d’une culture populaire. Le nôtre célèbre le garba : attiéké, thon frit, tomate, oignon et piment.</p>
+    <p>Il ne promet aucune utilité financière. Sa valeur dépend uniquement de l’attention de sa communauté, et elle peut tomber à zéro.</p>
+  </section>
 
-      <div class="links">
-        <a href="https://t.me" target="_blank" class="btn tg">
-          <span class="fr">Rejoindre Le Garbadrome</span><span class="en">Join Le Garbadrome</span>
-        </a>
-        <a href="https://x.com" target="_blank" class="btn x">
-          <span class="fr">Suivre sur X</span><span class="en">Follow on X</span>
-        </a>
-        <a href="Whitepaper_GarbaCoin_GARBA_v2.pdf" target="_blank" class="btn pdf">Litepaper v2.0 (PDF)</a>
-        <a href="Charte_Fondatrice_GarbaCoin_v1.pdf" target="_blank" class="btn pdf">
-          <span class="fr">Charte Fondatrice (PDF)</span><span class="en">Founding Charter (PDF)</span>
-        </a>
-      </div>
+  <section class="sec" id="memes">
+    <h2>Galerie de mèmes</h2>
+    <p class="note">Les mèmes de Garba-Man, un par jour. Envoyez les vôtres sur Telegram : le meilleur devient un sticker.</p>
+    <div class="gallery">
+      <figure><img src="meme1.png" alt="Garba-Man ouvre son stand" loading="lazy"><figcaption>Ouvert 24h/24. Menu du jour : bonne humeur.</figcaption></figure>
+      <figure><img src="meme2.png" alt="Garba-Man tend un piment" loading="lazy"><figcaption>Tu as dit « pas trop de piment » ? Mignon.</figcaption></figure>
+      <figure><img src="meme3.png" alt="Garba-Man devant une file d’attente" loading="lazy"><figcaption>Le vrai test d’amitié : partager son garba.</figcaption></figure>
+      <figure><img src="meme4.png" alt="Garba-Man sert du thon frit" loading="lazy"><figcaption>Oui, je sers du poisson. Non, on n’en parle pas.</figcaption></figure>
+      <figure><img src="meme5.png" alt="Garba-Man porte un plat géant" loading="lazy"><figcaption>Vendredi = jour de garba. Pas de débat.</figcaption></figure>
+      <figure><img src="meme6.png" alt="Garba-Man mange devant des graphiques" loading="lazy"><figcaption>Les graphiques s’agitent, moi je mange.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="tokenomics">
+    <h2>Tokenomics et transparence</h2>
+    <div class="facts">
+      <div class="fact"><span>Offre totale</span><strong>1 000 000 000</strong></div>
+      <div class="fact"><span>Lancement</span><strong>Pump.fun, courbe de liquidité</strong></div>
+      <div class="fact"><span>Prévente</span><strong>Aucune</strong></div>
+      <div class="fact"><span>Taxe sur le token</span><strong>Aucune</strong></div>
+      <div class="fact"><span>Achat initial du créateur</span><strong>3 % de l’offre</strong></div>
+    </div>
+    <p class="note" style="margin-top:14px">Pump.fun prélève des frais de trading sur chaque échange, dont une part revient au créateur. Ce ne sont pas des taxes du token.</p>
+  </section>
+
+  <section class="sec" id="roadmap">
+    <h2>Feuille de route : la recette</h2>
+    <p class="note">Ce sont des objectifs, pas des promesses.</p>
+
+    <div class="phase">
+      <h3>Phase 1 : préparation de l’attiéké</h3>
+      <ul>
+        <li>Identité visuelle autour de la mascotte Garba-Man.</li>
+        <li>Publication de la charte fondatrice et du litepaper.</li>
+        <li>Ouverture et sécurisation des espaces officiels (Telegram, X).</li>
+      </ul>
     </div>
 
-    <div class="box">
-      <h2><span class="fr">C'est quoi GarbaCoin ?</span><span class="en">What is GarbaCoin?</span></h2>
-      <p class="fr">Un memecoin communautaire né de la culture populaire d'Abidjan. Aucune promesse financière : sa valeur repose uniquement sur l'humour, les mèmes et l'énergie de sa communauté.</p>
-      <p class="en">A community memecoin born from Abidjan's street-food culture. No financial promises: its value relies solely on humor, memes, and community energy.</p>
+    <div class="phase">
+      <h3>Phase 2 : friture du thon</h3>
+      <ul>
+        <li>Lancement de $GARBA sur Pump.fun et publication vérifiée de l’adresse du contrat.</li>
+        <li>Animation quotidienne en français et en anglais, concours de mèmes.</li>
+        <li>Si la courbe de liquidité est complétée : migration automatique vers PumpSwap.</li>
+      </ul>
     </div>
 
-    <div class="box">
-      <h2><span class="fr">Galerie de Mèmes Garba-Man</span><span class="en">Garba-Man Meme Gallery</span></h2>
-      <p class="fr">Un nouveau mème chaque jour. Partagez vos créations dans Le Garbadrome !</p>
-      <p class="en">A fresh meme every day. Share your creations in Le Garbadrome!</p>
-      <div class="memes">
-        <div class="meme-card">
-          <img src="meme1.png" alt="Garba-Man devant les graphiques">
-          <p class="fr">Le marché saigne ? On rajoute juste du piment.</p>
-          <p class="en">Market bleeding? We just add extra chili.</p>
-        </div>
-        <div class="meme-card">
-          <img src="meme2.png" alt="Garba-Man en cuisine">
-          <p class="fr">Menu du jour : attiéké chaud et bonne humeur.</p>
-          <p class="en">Today's menu: hot attiéké and good vibes.</p>
-        </div>
-        <div class="meme-card">
-          <img src="meme3.png" alt="Supplément piment">
-          <p class="fr">Tu as dit pas trop de piment ? Mignon.</p>
-          <p class="en">You said not too spicy? Cute.</p>
-        </div>
-      </div>
+    <div class="phase">
+      <h3>Phase 3 : supplément piment</h3>
+      <ul>
+        <li>Faire connaître GarbaCoin aux communautés internationales.</li>
+        <li>Packs de stickers et animations de Garba-Man.</li>
+        <li>Idées de développement, proposées et votées par la communauté.</li>
+      </ul>
     </div>
+  </section>
 
-    <div class="box">
-      <h2><span class="fr">Tokenomics & Transparence</span><span class="en">Tokenomics & Transparency</span></h2>
-      <div class="stats">
-        <div class="stat"><span class="fr">Offre Totale</span><span class="en">Total Supply</span><strong>1 000 000 000</strong></div>
-        <div class="stat"><span class="fr">Lancement</span><span class="en">Launch</span><strong>Pump.fun (Fair Launch)</strong></div>
-        <div class="stat"><span class="fr">Prévente</span><span class="en">Presale</span><strong>0 %</strong></div>
-        <div class="stat"><span class="fr">Taxe Token</span><span class="en">Token Tax</span><strong>0 %</strong></div>
-      </div>
-    </div>
+  <section class="sec join">
+    <h2>Rejoindre le Garbadrome</h2>
+    <p>Mèmes du jour, annonces officielles et discussions, en français et en anglais.</p>
+    <div class="btns"><a class="btn main" href="https://t.me/GARBACOINCHAT" target="_blank" rel="noopener">Ouvrir Telegram</a></div>
+  </section>
 
-    <div class="box">
-      <h2><span class="fr">Feuille de Route : La Recette</span><span class="en">Roadmap: The Recipe</span></h2>
-      <div class="step">
-        <span class="fr"><strong>Phase 1 — L'Attiéké :</strong> Identité Garba-Man, Litepaper, ouverture de Telegram et X.</span>
-        <span class="en"><strong>Phase 1 — The Attiéké:</strong> Garba-Man identity, Litepaper, opening Telegram and X.</span>
-      </div>
-      <div class="step">
-        <span class="fr"><strong>Phase 2 — Le Thon Frit :</strong> Déploiement sur Pump.fun, mèmes quotidiens et migration vers PumpSwap.</span>
-        <span class="en"><strong>Phase 2 — Fried Tuna:</strong> Pump.fun deployment, daily memes, and PumpSwap migration.</span>
-      </div>
-      <div class="step">
-        <span class="fr"><strong>Phase 3 — Supplément Piment :</strong> Rayonnement international, stickers et concours communautaires.</span>
-        <span class="en"><strong>Phase 3 — Extra Chili:</strong> Global outreach, sticker packs, and community contests.</span>
-      </div>
-    </div>
+  <div class="warn"><strong>Avertissement.</strong> GarbaCoin ($GARBA) est un memecoin communautaire créé à des fins culturelles et de divertissement sur Solana. Il ne représente ni une action ni une obligation, et ne garantit aucun rendement. Vous pouvez perdre la totalité de votre mise. N’investissez que ce que vous pouvez perdre, et faites vos propres recherches. Ceci n’est pas un conseil financier.</div>
 
-    <div class="warn">
-      <span class="fr"><strong>Avertissement :</strong> GarbaCoin ($GARBA) est un memecoin créé uniquement pour le divertissement et la culture communautaire. Il ne garantit aucun gain financier et sa valeur peut tomber à zéro. Faites vos propres recherches (DYOR).</span>
-      <span class="en"><strong>Disclaimer:</strong> GarbaCoin ($GARBA) is a memecoin created strictly for entertainment and community culture. It guarantees no financial return and its value can drop to zero. Always do your own research (DYOR).</span>
-    </div>
-
-    <footer>Made in Côte d'Ivoire. Built for the World. • GarbaCoin ($GARBA)</footer>
-  </div>
-
-   <script>
-    function toggleLang() {
-      var b = document.body;
-      var btn = document.getElementById('langBtn');
-      if (b.className === 'lang-en') {
-        b.className = '';
-        btn.innerHTML = '🇬🇧 English';
-      } else {
-        b.className = 'lang-en';
-        btn.innerHTML = '🇫🇷 Français';
-      }
-    }
-  </script>
+  <footer>Made in Côte d’Ivoire. Built for the World. · GarbaCoin ($GARBA) · Décembre 2026</footer>
+</div>
 </body>
 </html>
