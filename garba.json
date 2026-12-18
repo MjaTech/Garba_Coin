@@ -1,8 +1,12 @@
 {
   "name": "GarbaCoin",
   "symbol": "GARBA",
-  "description": "Le memecoin officiel GarbaCoin ($GARBA) sur Solana.",
-  "image": "https://github.com/MjaTech/mon-projet-1/blob/main/logo.png?raw=true"
-  
-
+  "description": "Le goût de l'Afrique. La force de la communauté. Born in Abidjan, GarbaCoin ($GARBA) celebrates West Africa's most iconic street dish on Solana. Fair Launch, 0% tax.",
+  "image": "https://github.io",
+  "external_url": "https://github.io",
+  "extensions": {
+    "website": "https://github.io",
+    "twitter": "https://x.com",
+    "telegram": "https://t.me"
+  }
 }
