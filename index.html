@@ -3,309 +3,402 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GarbaCoin ($GARBA) — Le memecoin du garba sur Solana</title>
-<meta name="description" content="GarbaCoin ($GARBA) est le memecoin du garba, plat emblématique d'Abidjan. Né en Côte d'Ivoire, lancé sur Solana via Pump.fun. Aucun rendement garanti.">
-<meta property="og:title" content="GarbaCoin ($GARBA) — Le memecoin du garba sur Solana">
-<meta property="og:description" content="Le goût de l'Afrique, la force de la communauté. Un memecoin né à Abidjan.">
-<meta property="og:image" content="https://mjatech.github.io/Garba_Coin/logo.png">
-<meta name="theme-color" content="#0f1a14">
-
-<style>
-:root{--bg:#0f1a14;--card:#16251c;--line:#27402f;--ink:#fff6e5;--mute:#b9c7b8;--orange:#f77f00;--gold:#fbbf24;--green:#009e60;}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-
-/* Bascule de langue : un seul jeu de règles, basé sur body.en */
-body.en .lang-fr{display:none}
-body:not(.en) .lang-en{display:none}
-.lang-switch{position:fixed;top:16px;right:16px;z-index:999;display:flex;gap:6px;background:#090d16;padding:5px;border-radius:10px;border:1px solid #fbbf24}
-.lang-switch button{background:transparent;color:#fff;border:none;padding:5px 10px;border-radius:7px;font-weight:700;cursor:pointer}
-.lang-switch button.active{background:#fbbf24;color:#090d16}
-
-.flag{display:flex;height:8px}
-.flag i{flex:1}
-.flag i:nth-child(1){background:var(--orange)}
-.flag i:nth-child(2){background:#fff}
-.flag i:nth-child(3){background:var(--green)}
-.wrap{max-width:860px;margin:0 auto;padding:32px 20px 20px}
-
-/* Hero */
-.hero{text-align:center;padding:36px 24px 40px;background:var(--card);border:1px solid var(--line);border-radius:28px}
-.tag{display:inline-block;padding:6px 16px;border-radius:99px;background:rgba(247,127,0,.14);border:1px solid var(--orange);color:var(--gold);font-weight:700;font-size:.9rem;margin-bottom:22px}
-.mascot{width:190px;height:190px;object-fit:cover;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 0 8px rgba(251,191,36,.12);margin-bottom:20px}
-h1{font-size:clamp(2.3rem,8vw,3.6rem);line-height:1.05;color:var(--gold);font-weight:900;letter-spacing:-.5px}
-.sub{font-size:1.3rem;font-weight:800;margin:6px 0 4px}
-.motto{color:var(--mute);font-style:italic;margin-bottom:18px}
-.intro{max-width:600px;margin:0 auto 26px;font-size:1.05rem}
-
-/* Adresse du contrat */
-.ca-box{background:#090d16;border:1px dashed #fbbf24;padding:18px;border-radius:14px;max-width:600px;margin:20px auto;text-align:center}
-.ca-label{font-size:.85rem;text-transform:uppercase;color:#fbbf24;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
-.ca-value{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.95rem;color:#14f195;background:#111827;padding:12px 14px;border-radius:8px;word-break:break-all;margin-bottom:12px;border:1px solid #1e293b}
-.ca-copy{background:#fbbf24;color:#090d16;border:none;padding:11px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95rem}
-
-.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{padding:13px 22px;border-radius:12px;font-weight:800;text-decoration:none;font-size:.95rem;border:2px solid transparent}
-.btn:hover{transform:translateY(-2px)}
-.btn.main{background:var(--orange);color:#1a0f00}
-.btn.alt{background:#fff;color:#0f1a14}
-.btn.ghost{border-color:var(--gold);color:var(--gold)}
-
-/* Sections */
-.sec{margin-top:28px;padding:30px 26px;background:var(--card);border:1px solid var(--line);border-radius:22px}
-.sec h2{font-size:1.5rem;color:var(--gold);margin-bottom:14px}
-.sec p{max-width:66ch;margin-bottom:10px}
-.note{color:var(--mute);font-size:.92rem}
-
-/* Bloc générique (Comment acheter, FAQ) */
-.box{margin-top:28px;background:#111827;padding:28px 22px;border-radius:20px;border:1px solid #1f2937}
-.box h2{color:#fbbf24;margin-bottom:16px;font-size:1.45rem}
-.box > p.lead{color:#94a3b8;margin-bottom:18px;font-size:.95rem}
-
-/* Meme gallery */
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
-.gallery figure{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
-.gallery img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.gallery figcaption{position:absolute;inset:auto 0 0 0;padding:34px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:800;font-size:1rem;line-height:1.3;text-shadow:0 1px 3px #000}
-
-/* Tokenomics */
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.fact{padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.fact span{display:block;font-size:.88rem;color:var(--mute)}
-.fact strong{display:block;margin-top:4px;font-size:1.1rem;color:var(--gold)}
-
-/* Roadmap : ciblage explicite, plus de nth-of-type fragile */
-.phase{padding:18px 20px;margin-bottom:14px;background:var(--bg);border-left:5px solid var(--green);border-radius:0 14px 14px 0}
-.phase.phase-2{border-left-color:var(--gold)}
-.phase.phase-3{border-left-color:var(--orange)}
-.phase h3{font-size:1.1rem;margin-bottom:8px}
-.phase ul{padding-left:20px;color:var(--mute)}
-.phase li{margin-bottom:4px}
-
-/* Étapes d'achat */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.step{background:#090d16;padding:18px 15px;border-radius:14px;border:1px solid #1e293b}
-.step .badge{display:inline-block;background:rgba(20,241,149,.13);color:#14f195;font-weight:700;padding:3px 10px;border-radius:99px;font-size:.8rem;margin-bottom:8px}
-.step h3{color:#fff;font-size:1.05rem;margin-bottom:6px}
-.step p{color:#cbd5e1;font-size:.88rem;line-height:1.5}
-
-/* FAQ */
-.faq{background:#090d16;padding:15px 18px;border-radius:12px;border:1px solid #1e293b;margin-bottom:10px}
-.faq summary{font-weight:700;color:#fff;font-size:1rem;cursor:pointer}
-.faq p{color:#cbd5e1;margin-top:10px;font-size:.92rem;line-height:1.6}
-
-/* Join + footer */
-.join{text-align:center}
-.join p{margin-left:auto;margin-right:auto}
-.warn{margin:34px 0 18px;padding:16px;border-radius:14px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);color:#fecaca;font-size:.92rem}
-footer{text-align:center;padding:10px 16px 40px;color:var(--mute);font-size:.88rem}
-@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}}
-</style>
+<title>GarbaCoin ($GARBA) — Le Memecoin du Garba sur Solana</title>
+<meta name="description" content="GarbaCoin ($GARBA) est le memecoin culturel ivoirien sur Solana. Communauté avant tout. Aucune promesse financière. Transparence totale.">
+<meta property="og:title" content="GarbaCoin ($GARBA) — Le Memecoin du Garba">
+<meta property="og:description" content="Le memecoin culturel ivoirien sur Solana. Rejoins le Garbadrome.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mjatech.github.io/Garba_Coin/images/logo-coin.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mjatech.github.io/Garba_Coin/images/logo-coin.png">
+<link rel="icon" type="image/png" href="images/logo-coin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="lang-switch">
-  <button id="btn-fr" class="active" type="button" onclick="setLang('fr')">🇫🇷 FR</button>
-  <button id="btn-en" type="button" onclick="setLang('en')">🇬🇧 EN</button>
+<!-- STICKY CA BAR -->
+<div class="ca-bar" id="caBar">
+  <span>CA&nbsp;:</span>
+  <code id="caBarText" data-config-text="contractAddress">VOTRE_ADRESSE_CA</code>
+  <button onclick="copyCA()">Copier</button>
 </div>
 
-<div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="wrap">
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <img src="images/logo-coin.png" alt="Logo GarbaCoin" style="width:36px;height:36px;border-radius:50%;">
+      GarbaCoin
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">À propos</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#transparency">Transparence</a>
+      <a href="#buy">Acheter</a>
+      <a href="#community">Communauté</a>
+      <div class="nav-socials">
+        <a data-config-href="twitter" href="#" target="_blank" rel="noopener" title="X (Twitter)">𝕏</a>
+        <a data-config-href="telegram" href="#" target="_blank" rel="noopener" title="Telegram">✈</a>
+      </div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
 
-  <header class="hero">
-    <div class="tag">Memecoin sur Solana · Lancement équitable sur Pump.fun</div>
-    <div><img class="mascot" src="logo.png" alt="Garba-Man, la mascotte de GarbaCoin : un poisson chef cuisinier avec des lunettes de soleil"></div>
-    <h1>GarbaCoin</h1>
-    <p class="sub">$GARBA, le memecoin du garba</p>
-    <p class="motto">« Le goût de l'Afrique. La force de la communauté. »<br>The taste of Africa. The power of community.</p>
-    <p class="intro">GarbaCoin est un memecoin inspiré du garba, plat emblématique d'Abidjan. Né en Côte d'Ivoire, il réunit l'humour, la culture populaire africaine et la communauté Web3 sur la blockchain Solana.</p>
-
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="badge">🚀 Memecoin culturel sur Solana</div>
+    <h1>GARBA<span>COIN</span></h1>
+    <p class="tagline">Le memecoin du garba. Culture ivoirienne. Communauté avant tout. Aucune promesse financière — juste une vibe.</p>
+    <div class="hero-cta">
+      <a href="#buy" class="btn btn-primary">💰 Acheter $GARBA</a>
+      <a href="#community" class="btn btn-outline">👥 Rejoindre la communauté</a>
+    </div>
     <div class="ca-box">
-      <div class="ca-label">Adresse Officielle du Contrat (CA) — Solana Mainnet</div>
-      <div id="garbaCa" class="ca-value">COLLEZ_VOTRE_ADRESSE_PUMP_ICI</div>
-      <button type="button" class="ca-copy" id="copyCa">📋 Copier l'adresse (CA)</button>
-    </div>
-
-    <div class="btns">
-      <a class="btn main" href="https://t.me/GarbaCoinChat" target="_blank" rel="noopener">Rejoindre le Garbadrome</a>
-      <a class="btn main" href="https://x.com/GarbaCoinSOL" target="_blank" rel="noopener">Suivre sur X</a>
-      <a class="btn ghost" href="whitepaper.html">Litepaper v2.0</a>
-      <a class="btn ghost" href="Charte_Fondatrice_GarbaCoin_v1.pdf" target="_blank" rel="noopener">Charte fondatrice (PDF)</a>
-    </div>
-  </header>
-
-  <section class="sec" id="quoi">
-    <h2>C'est quoi GarbaCoin ?</h2>
-    <p>Un memecoin est une cryptomonnaie née d'une blague ou d'une culture populaire. Le nôtre célèbre le garba : attiéké, thon frit, tomate, oignon et piment.</p>
-    <p>Il ne promet aucune utilité financière. Sa valeur dépend uniquement de l'attention de sa communauté, et elle peut tomber à zéro.</p>
-  </section>
-
-  <section class="sec" id="memes">
-    <h2>Galerie de mèmes</h2>
-    <p class="note">Les mèmes de Garba-Man, un par jour. Envoyez les vôtres sur Telegram : le meilleur devient un sticker.</p>
-    <div class="gallery">
-      <figure><img src="meme1.png" alt="Garba-Man ouvre son stand" loading="lazy"><figcaption>Ouvert 24h/24. Menu du jour : bonne humeur.</figcaption></figure>
-      <figure><img src="meme2.png" alt="Garba-Man tend un piment" loading="lazy"><figcaption>Tu as dit « pas trop de piment » ? Mignon.</figcaption></figure>
-      <figure><img src="meme3.png" alt="Garba-Man devant une file d'attente" loading="lazy"><figcaption>Le vrai test d'amitié : partager son garba.</figcaption></figure>
-      <figure><img src="meme4.png" alt="Garba-Man sert du thon frit" loading="lazy"><figcaption>Oui, je sers du poisson. Non, on n'en parle pas.</figcaption></figure>
-      <figure><img src="meme5.png" alt="Garba-Man porte un plat géant" loading="lazy"><figcaption>Vendredi = jour de garba. Pas de débat.</figcaption></figure>
-      <figure><img src="meme6.png" alt="Garba-Man mange devant des graphiques" loading="lazy"><figcaption>Les graphiques s'agitent, moi je mange.</figcaption></figure>
-    </div>
-
-  </section>
-
-  <section class="sec" id="tokenomics">
-    <h2>Tokenomics et transparence</h2>
-    <div class="facts">
-      <div class="fact"><span>Offre totale</span><strong>1 000 000 000</strong></div>
-      <div class="fact"><span>Lancement</span><strong>Pump.fun, courbe de liquidité</strong></div>
-      <div class="fact"><span>Prévente</span><strong>Aucune</strong></div>
-      <div class="fact"><span>Taxe sur le token</span><strong>Aucune</strong></div>
-      <div class="fact"><span>Achat initial du créateur</span><strong>3 % de l'offre</strong></div>
-    </div>
-    <p class="note" style="margin-top:14px">Pump.fun prélève des frais de trading sur chaque échange, dont une part revient au créateur. Ce ne sont pas des taxes du token.</p>
-  </section>
-
-  <section class="box" id="acheter">
-    <h2>Comment acheter $GARBA (en 4 étapes)</h2>
-    <p class="lead">Un parcours rapide, depuis Abidjan ou n'importe où dans le monde.</p>
-
-    <div class="steps">
-      <div class="step">
-        <span class="badge">Étape 1</span>
-        <h3>Installer Phantom</h3>
-        <p>Téléchargez Phantom Wallet (mobile ou navigateur) et notez vos 12 mots sur papier.</p>
+      <label>📍 Adresse du contrat ($GARBA)</label>
+      <div class="ca-row">
+        <code id="caHero" data-config-text="contractAddress">VOTRE_ADRESSE_CA</code>
+        <button onclick="copyCA()">📋 Copier</button>
       </div>
-
-      <div class="step">
-        <span class="badge">Étape 2</span>
-        <h3>Obtenir du SOL</h3>
-        <p>Achetez du Solana (SOL) via Wave / Orange Money (Izichange, P2P) ou depuis un échange.</p>
-      </div>
-
-      <div class="step">
-        <span class="badge">Étape 3</span>
-        <h3>Ouvrir Pump.fun</h3>
-        <p>Accédez au lien officiel publié sur cette page le jour J et connectez votre portefeuille.</p>
-      </div>
-
-      <div class="step">
-        <span class="badge">Étape 4</span>
-        <h3>Échanger en $GARBA</h3>
-        <p>Collez l'adresse officielle (CA) et validez l'échange en gardant 0,02 SOL pour les frais.</p>
+      <div class="ca-links">
+        <a data-config-href="solscan" href="#" target="_blank" rel="noopener">🔎 Voir sur Solscan</a>
+        <a data-config-href="dexscreener" href="#" target="_blank" rel="noopener">📈 DEXScreener</a>
+        <a data-config-href="rugcheck" href="#" target="_blank" rel="noopener">🛡️ RugCheck</a>
       </div>
     </div>
-  </section>
+  </div>
+</header>
 
-  <section class="sec" id="roadmap">
-    <h2>Feuille de route : la recette</h2>
-    <p class="note">Ce sont des objectifs, pas des promesses.</p>
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h2>Qu'est-ce que GarbaCoin ?</h2>
+      <p><strong>$GARBA</strong> est un memecoin né à Abidjan, inspiré du garba — ce plat de rue qui rassemble, qui nourrit et qui fait vibrer la Côte d'Ivoire.</p>
+      <p>Pas de promesse de rendement. Pas de faux roadmap. Pas de "utility" inventée. Juste une <strong>communauté</strong>, une <strong>culture</strong>, et des <strong>mèmes</strong>.</p>
+      <p>GarbaCoin, c'est le garba du Web3 : accessible, populaire, authentique. On construit ensemble le memecoin le plus populaire d'Afrique de l'Ouest, un mème à la fois.</p>
+      <div class="hero-cta" style="justify-content:flex-start; margin-top:1.5rem; margin-bottom:0;">
+        <a href="#community" class="btn btn-primary">Rejoindre le Garbadrome</a>
+      </div>
+    </div>
+    <div class="mascot reveal">
+      <!-- Quand tu auras mascot-garbafish.png, remplace par : <img src="images/mascot-garbafish.png" alt="GarbaFish"> -->
+      <img src="images/logo-coin.png" alt="GarbaCoin — GarbaFish">
+    </div>
+  </div>
+</section>
 
-    <div class="phase phase-1">
-      <h3>Phase 1 : préparation de l'attiéké</h3>
+<!-- TOKENOMICS -->
+<section id="tokenomics" class="section">
+  <div class="section-head reveal">
+    <h2>Tokenomics</h2>
+    <p>Simple, transparent, lisible. Pas de magie, pas de vesting caché.</p>
+  </div>
+  <div class="tokenomics-grid">
+    <div class="tok-card reveal">
+      <span class="tok-value">1 000 000 000</span>
+      <span class="tok-label">Supply total</span>
+      <p class="tok-desc">1 milliard de $GARBA, fixe. Aucun mint possible.</p>
+    </div>
+    <div class="tok-card reveal">
+      <span class="tok-value">0%</span>
+      <span class="tok-label">Achat créateur</span>
+      <p class="tok-desc">Le créateur n'a acheté aucun token avant le lancement public.</p>
+    </div>
+    <div class="tok-card reveal">
+      <span class="tok-value">100%</span>
+      <span class="tok-label">Liquidité publique</span>
+      <p class="tok-desc">Lancement équitable via Pump.fun, liquidité verrouillée.</p>
+    </div>
+    <div class="tok-card reveal">
+      <span class="tok-value">0%</span>
+      <span class="tok-label">Taxes de trading</span>
+      <p class="tok-desc">Aucune taxe, aucun piège. Tu achètes, tu vends, c'est tout.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPARENCY -->
+<section id="transparency" class="section">
+  <div class="transparency reveal">
+    <h2>🛡️ Preuves de confiance</h2>
+    <p class="subtitle">Nous ne promettons aucun rendement. En revanche, nous t'offrons toutes les preuves on-chain pour vérifier que le projet est propre.</p>
+    <div class="transparency-grid">
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div>
+          <h4>Mint authority révoquée</h4>
+          <p>Impossible de créer de nouveaux tokens. Vérifiable sur Solscan.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div>
+          <h4>Liquidité verrouillée</h4>
+          <p>La liquidité est bloquée. Pas de rug pull possible.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div>
+          <h4>0% achat créateur</h4>
+          <p>Le créateur n'a aucun token pré-mint. Lancement 100 % public.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✓</div>
+        <div>
+          <h4>Contrat vérifié</h4>
+          <p><a data-config-href="solscan" href="#" target="_blank" rel="noopener">Voir sur Solscan →</a></p>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem; font-size:0.85rem; color:var(--text-muted);">
+      ⚠️ <strong>$GARBA est un memecoin.</strong> Il n'a aucune utilité financière. N'investis que ce que tu peux te permettre de perdre.
+    </p>
+  </div>
+</section>
+
+<!-- HOW TO BUY -->
+<section id="buy" class="section">
+  <div class="section-head reveal">
+    <h2>Comment acheter $GARBA</h2>
+    <p>4 étapes simples. Moins de 5 minutes.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-number">1</div>
+      <h4>Installe Phantom</h4>
+      <p>Télécharge le wallet Phantom (ou Solflare) sur mobile ou desktop. Crée ton wallet et sauvegarde ta seed phrase.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-number">2</div>
+      <h4>Achète du SOL</h4>
+      <p>Envoie du SOL sur ton wallet depuis un exchange (Binance, Coinbase, etc.) ou achète directement via Phantom.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-number">3</div>
+      <h4>Va sur Pump.fun</h4>
+      <p>Ouvre Pump.fun ou Jupiter, colle l'adresse du contrat $GARBA, et prépare ton achat.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-number">4</div>
+      <h4>Confirme et rejoins</h4>
+      <p>Valide la transaction. Bienvenue dans le Garbadrome — rejoins Telegram et X pour ne rien rater.</p>
+    </div>
+  </div>
+  <div class="hero-cta" style="margin-top:2.5rem; justify-content:center;">
+    <a data-config-href="pumpfun" href="#" target="_blank" rel="noopener" class="btn btn-primary">🚀 Acheter sur Pump.fun</a>
+    <a data-config-href="jupiter" href="#" target="_blank" rel="noopener" class="btn btn-outline">🪐 Acheter sur Jupiter</a>
+  </div>
+</section>
+
+<!-- COMMUNITY / MEMES -->
+<section id="community" class="section">
+  <div class="section-head reveal">
+    <h2>Rejoins le Garbadrome</h2>
+    <p>Le QG de la communauté. C'est là que tout se passe.</p>
+  </div>
+
+  <div class="community-cta">
+    <div class="social-card reveal">
+      <span class="social-icon">✈️</span>
+      <h3>Telegram</h3>
+      <p>Annonces, discussions, raids, concours et mèmes. La war room.</p>
+      <a data-config-href="telegram" href="#" target="_blank" rel="noopener" class="btn btn-primary">Rejoindre Telegram</a>
+    </div>
+    <div class="social-card reveal">
+      <span class="social-icon">𝕏</span>
+      <h3>X (Twitter)</h3>
+      <p>Mèmes, news, coulisses et campagnes de raiding. Suis-nous.</p>
+      <a data-config-href="twitter" href="#" target="_blank" rel="noopener" class="btn btn-primary">Suivre sur X</a>
+    </div>
+  </div>
+
+  <div class="section-head reveal" style="margin-bottom:1.5rem;">
+    <h3>🖼️ Mur de mèmes de la communauté</h3>
+    <p>Les meilleurs mèmes $GARBA, publiés par la communauté.</p>
+  </div>
+  <div class="meme-gallery">
+    <div class="meme-slot reveal">Mème 1<br><small>à venir</small></div>
+    <div class="meme-slot reveal">Mème 2<br><small>à venir</small></div>
+    <div class="meme-slot reveal">Mème 3<br><small>à venir</small></div>
+    <div class="meme-slot reveal">Mème 4<br><small>à venir</small></div>
+    <div class="meme-slot reveal">Mème 5<br><small>à venir</small></div>
+    <div class="meme-slot reveal">Mème 6<br><small>à venir</small></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section">
+  <div class="section-head reveal">
+    <h2>Roadmap</h2>
+    <p>Pas de promesses. Des étapes concrètes.</p>
+  </div>
+  <div class="roadmap">
+    <div class="phase done reveal">
+      <span class="phase-label">✓ Phase 1 — Lancement</span>
+      <h4>Lancement sur Pump.fun</h4>
       <ul>
-        <li>Identité visuelle autour de la mascotte Garba-Man.</li>
-        <li>Publication de la charte fondatrice et du litepaper.</li>
-        <li>Ouverture et sécurisation des espaces officiels (Telegram, X).</li>
+        <li>Création du token $GARBA</li>
+        <li>Liquidité verrouillée</li>
+        <li>Mint authority révoquée</li>
+        <li>Site web & réseaux sociaux</li>
       </ul>
     </div>
-
-    <div class="phase phase-2">
-      <h3>Phase 2 : friture du thon</h3>
+    <div class="phase reveal">
+      <span class="phase-label">Phase 2 — Communauté</span>
+      <h4>Construction du Garbadrome</h4>
       <ul>
-        <li>Lancement de $GARBA sur Pump.fun et publication vérifiée de l'adresse du contrat.</li>
-        <li>Animation quotidienne en français et en anglais, concours de mèmes.</li>
-        <li>Si la courbe de liquidité est complétée : migration automatique vers PumpSwap.</li>
+        <li>Lancement des concours de mèmes</li>
+        <li>Stickers Telegram Garba-Man</li>
+        <li>Raids coordonnés sur X</li>
+        <li>Partenariats micro-influenceurs</li>
       </ul>
     </div>
-
-    <div class="phase phase-3">
-      <h3>Phase 3 : supplément piment</h3>
+    <div class="phase reveal">
+      <span class="phase-label">Phase 3 — Croissance</span>
+      <h4>Visibilité & expansion</h4>
       <ul>
-        <li>Faire connaître GarbaCoin aux communautés internationales.</li>
-        <li>Packs de stickers et animations de Garba-Man.</li>
-        <li>Idées de développement, proposées et votées par la communauté.</li>
+        <li>Trending DEXScreener / Birdeye</li>
+        <li>Airdrops rétroactifs communauté</li>
+        <li>Campagnes KOL Afrique & diaspora</li>
+        <li>Partenariats culturels ivoiriens</li>
       </ul>
     </div>
-  </section>
+    <div class="phase reveal">
+      <span class="phase-label">Phase 4 — Vague culturelle</span>
+      <h4>Le garba conquiert le Web3</h4>
+      <ul>
+        <li>Événements IRL à Abidjan</li>
+        <li>Merch GarbaCoin</li>
+        <li>Collaborations street food & culture</li>
+        <li>GarbaCoin = référence memecoin africain</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <section class="sec join">
-    <h2>Rejoindre le Garbadrome</h2>
-    <p>Mèmes du jour, annonces officielles et discussions, en français et en anglais.</p>
-    <div class="btns"><a class="btn main" href="https://t.me/GARBACOINCHAT" target="_blank" rel="noopener">Ouvrir Telegram</a></div>
-  </section>
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <h2>Le garba ne se mange pas seul.</h2>
+  <p>Rejoins le mouvement. Partage un mème. Ramène un ami. Fais vibrer le Garbadrome.</p>
+  <div class="hero-cta" style="margin-bottom:0;">
+    <a data-config-href="telegram" href="#" target="_blank" rel="noopener" class="btn btn-primary">✈️ Rejoindre Telegram</a>
+    <a data-config-href="twitter" href="#" target="_blank" rel="noopener" class="btn btn-outline">𝕏 Suivre sur X</a>
+  </div>
+</section>
 
-  <section class="box" id="faq">
-    <h2>Questions Fréquentes (FAQ)</h2>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#about">À propos</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#transparency">Transparence</a>
+    <a href="#buy">Acheter</a>
+    <a data-config-href="twitter" href="#" target="_blank" rel="noopener">X</a>
+    <a data-config-href="telegram" href="#" target="_blank" rel="noopener">Telegram</a>
+    <a data-config-href="solscan" href="#" target="_blank" rel="noopener">Solscan</a>
+  </div>
+  <p class="disclaimer">
+    ⚠️ <strong>Avertissement.</strong> $GARBA est un memecoin à but culturel et communautaire. Il n'a aucune utilité financière, aucun rendement attendu, et aucune promesse de gain. Les cryptomonnaies sont volatiles et risquées. N'investis que ce que tu peux te permettre de perdre. Fais tes propres recherches (DYOR). Ce site n'est pas un conseil en investissement.
+  </p>
+  <p class="copyright">© 2025 GarbaCoin — Fait avec 🍢 à Abidjan.</p>
+</footer>
 
-    <details class="faq">
-      <summary>1. Qu'est-ce que GarbaCoin ($GARBA) exactement ?</summary>
-      <p>GarbaCoin ($GARBA) est un memecoin communautaire sur Solana célébrant le garba d'Abidjan. C'est un projet culturel et humoristique sans promesse de rendement financier.</p>
-    </details>
-
-    <details class="faq">
-      <summary>2. Sur quelle blockchain est lancé $GARBA ?</summary>
-      <p>$GARBA est déployé exclusivement sur le réseau Solana (standard SPL) via un lancement équitable (Fair Launch) sur Pump.fun, avec une offre fixe de 1 000 000 000 de jetons.</p>
-    </details>
-
-    <details class="faq">
-      <summary>3. Y a-t-il une prévente ou des taxes sur le jeton ?</summary>
-      <p>Non. Il n'y a aucune prévente privée et 0 % de taxe sur le token. Le créateur effectue uniquement un achat initial transparent de 3 % de l'offre au lancement, dans les mêmes conditions que le public.</p>
-    </details>
-
-    <details class="faq">
-      <summary>4. Où trouver la vraie adresse du contrat (CA) le jour J ?</summary>
-      <p>L'unique adresse officielle sera publiée en haut de cette page web et épinglée dans notre groupe Telegram (@GARBACOINCHAT) et sur X (@GarbaCoinSOL). Ne faites jamais confiance aux liens envoyés en message privé.</p>
-    </details>
-  </section>
-
-  <div class="warn"><strong>Avertissement.</strong> GarbaCoin ($GARBA) est un memecoin communautaire créé à des fins culturelles et de divertissement sur Solana. Il ne représente ni une action ni une obligation, et ne garantit aucun rendement. Vous pouvez perdre la totalité de votre mise. N'investissez que ce que vous pouvez perdre, et faites vos propres recherches. Ceci n'est pas un conseil financier.</div>
-
-  <footer>Made in Côte d'Ivoire. Built for the World. · GarbaCoin ($GARBA) · Décembre 2026</footer>
-</div>
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Adresse copiée !</div>
 
 <script>
-function setLang(l){
-  var en = (l === 'en');
-  document.body.classList.toggle('en', en);
-  document.documentElement.lang = en ? 'en' : 'fr';
-  document.getElementById('btn-fr').classList.toggle('active', !en);
-  document.getElementById('btn-en').classList.toggle('active', en);
-  try { localStorage.setItem('garba_lang', l); } catch (e) {}
+let CONFIG = {};
+
+// ===== Charge config.json et remplit le site =====
+async function loadConfig() {
+  try {
+    const res = await fetch('config.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+
+    const ca = data.contractAddress || '';
+    CONFIG = {
+      contractAddress: ca,
+      twitter: data.twitter || '#',
+      telegram: data.telegram || '#',
+      solscan: ca && ca !== 'VOTRE_ADRESSE_CA' ? `https://solscan.io/token/${ca}` : '#',
+      dexscreener: ca && ca !== 'VOTRE_ADRESSE_CA' ? `https://dexscreener.com/solana/${ca}` : '#',
+      rugcheck: ca && ca !== 'VOTRE_ADRESSE_CA' ? `https://rugcheck.xyz/tokens/${ca}` : '#',
+      pumpfun: ca && ca !== 'VOTRE_ADRESSE_CA' ? `https://pump.fun/${ca}` : '#',
+      jupiter: ca && ca !== 'VOTRE_ADRESSE_CA' ? `https://jup.ag/swap/SOL-${ca}` : '#'
+    };
+  } catch (e) {
+    console.error('Impossible de charger config.json :', e);
+    CONFIG = {
+      contractAddress: 'VOTRE_ADRESSE_CA',
+      twitter: 'https://x.com/GarbaCoinSOL',
+      telegram: 'https://t.me/GarbaCoinChat',
+      solscan: '#', dexscreener: '#', rugcheck: '#', pumpfun: '#', jupiter: '#'
+    };
+  }
+  applyConfig();
 }
 
-document.getElementById('copyCa').addEventListener('click', function(){
-  var btn = this;
-  var txt = document.getElementById('garbaCa').innerText.trim();
-  var done = function(){
-    btn.innerText = '✅ Contrat copié !';
-    setTimeout(function(){ btn.innerText = "📋 Copier l'adresse (CA)"; }, 2500);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(txt, done); });
-  } else {
-    fallback(txt, done);
+function applyConfig() {
+  document.querySelectorAll('[data-config-text]').forEach(el => {
+    const key = el.dataset.configText;
+    if (CONFIG[key]) el.textContent = CONFIG[key];
+  });
+  document.querySelectorAll('[data-config-href]').forEach(el => {
+    const key = el.dataset.configHref;
+    if (CONFIG[key] && CONFIG[key] !== '#') el.href = CONFIG[key];
+  });
+}
+
+function copyCA() {
+  const ca = (CONFIG && CONFIG.contractAddress) || document.getElementById('caHero').textContent.trim();
+  if (!ca || ca === 'VOTRE_ADRESSE_CA') {
+    alert('⚠️ Adresse du contrat pas encore définie. Elle sera ajoutée au lancement.');
+    return;
   }
+  navigator.clipboard.writeText(ca).then(() => {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }).catch(() => alert('Adresse : ' + ca));
+}
+
+// ===== Barre CA sticky au scroll =====
+const caBar = document.getElementById('caBar');
+window.addEventListener('scroll', () => {
+  caBar.classList.toggle('visible', window.scrollY > 380);
 });
 
-function fallback(txt, done){
-  var ta = document.createElement('textarea');
-  ta.value = txt;
-  ta.setAttribute('readonly', '');
-  ta.style.position = 'absolute';
-  ta.style.left = '-9999px';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); done(); } catch (e) {}
-  document.body.removeChild(ta);
-}
+// ===== Menu mobile =====
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => navLinks.classList.remove('open'));
+});
 
-try {
-  if (localStorage.getItem('garba_lang') === 'en') setLang('en');
-} catch (e) {}
+// ===== Animation reveal au scroll =====
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== Go =====
+document.addEventListener('DOMContentLoaded', loadConfig);
 </script>
+
 </body>
 </html>
